@@ -1,8 +1,0 @@
-# Changelog
-
-## v0.9.0-beta (9 december 2026)
-- Eerste bètaversie met 15 studies: 14 lopende studies van DPCG.nl en PREOPANC-6 uit de DPCG-nieuwsbrief van juni 2026.
-- Overzicht van studienamen bovenaan, met RCT's eerst. De details per studie staan eronder.
-- Filter op centrum (standaard Erasmus MC).
-- "Wat ontbreekt nog?" en "passend onder voorbehoud" voor zeldzame criteria.
-- ARCADE verwijderd (gesloten voor inclusie).
