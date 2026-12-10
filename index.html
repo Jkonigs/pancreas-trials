@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091857">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pancreas trials">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>MDO Pancreas trialscreening</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -142,7 +149,7 @@ header h1{font-size:26px}
 <body>
 <header>
 <h1>Trialscreening MDO Pancreas <span class="beta">Bèta</span></h1>
-<p>Vul in wat bekend is: elke studie springt naar <b>passend</b>, <b>nog checken</b> of <b>niet geschikt</b>. Onbekend laten mag. <span class="long">Alleen lopende DPCG-studies, zonder basisregistraties (PACAP, PROMISE-P, PancreasParel). Criteria volgens DPCG.nl, peildatum september 2026.</span></p>
+<p>Vul in wat bekend is: elke studie springt naar <b>passend</b>, <b>nog checken</b> of <b>niet geschikt</b>. Onbekend laten mag. <span class="long">Alleen lopende DPCG-studies, zonder basisregistraties (PACAP, PROMISE-P, PancreasParel). Criteria volgens DPCG.nl; studiestatus gecontroleerd december 2026.</span></p>
 <div class="cen"><label for="cen">Centrum</label><select id="cen"></select><span>Deelnemende centra volgens DPCG.nl. Of inclusie lokaal al open is, staat daar meestal niet bij.</span></div>
 <div class="presets" id="presets"></div>
 </header>
@@ -155,7 +162,7 @@ header h1{font-size:26px}
 <section id="res" aria-live="polite"></section>
 </main>
 <footer class="credit">
-<p><b>Bèta-versie, in ontwikkeling.</b> Uitkomsten zijn een hulpmiddel en kunnen fouten bevatten. Controleer geschiktheid altijd aan de hand van het studieprotocol en met de studiecoördinator.</p>
+<p><b>v0.9.1 bèta · 10 december 2026 · in ontwikkeling.</b> Uitkomsten zijn een hulpmiddel en kunnen fouten bevatten. Controleer geschiktheid altijd aan de hand van het studieprotocol en met de studiecoördinator.</p>
 <p>Gemaakt met Claude door drs. J.Q.M. (Janis) Königs, arts-onderzoeker HPB-chirurgie, Erasmus MC. Promotor: prof. dr. B. (Bas) Groot Koerkamp, chirurg-oncoloog en hoogleraar pancreato-biliaire chirurgie, Erasmus MC.</p>
 <p>Feedback of een fout gezien? Mail naar <a href="mailto:j.konigs@erasmusmc.nl?subject=Feedback%20trialscreening%20MDO%20Pancreas">j.konigs@erasmusmc.nl</a>.</p>
 </footer>
@@ -298,7 +305,7 @@ function drawRes(){
  <h3 id="may">Nog checken: gegevens ontbreken</h3>${may.map(card).join('')||'<p class="note" style="margin-top:0">Geen.</p>'}
  <h3 id="no">Niet geschikt</h3><ul class="excl">${no.map(x=>`<li><b>${x.s.n}</b> <span class="dt dt-${x.s.d}">${DL[x.s.d]}</span> <span>· ${x.c.find(c=>c[1]===false)?x.c.find(c=>c[1]===false)[0]+' ✕':'aanvullende info: '+esc(x.a.crit)+' ✕'}</span></li>`).join('')}</ul>
  ${away.length?`<h3 id="away">Niet in ${CN[CENTRE]}</h3><ul class="excl elsewhere">${away.map(x=>`<li><b>${x.s.n}</b> <span class="dt dt-${x.s.d}">${DL[x.s.d]}</span> <span>· ${x.v==='ok'?'zou passen: verwijzen overwegen':x.v==='may'?'mogelijk passend: verwijzen overwegen':'niet geschikt'} · ${siteTxt(x.s)}</span></li>`).join('')}</ul>`:''}
- <p class="note">Hulpmiddel, geen vervanging van het studieprotocol. Statussen en aantallen volgens DPCG.nl (update sept 2026). Niets wordt opgeslagen of verzonden.</p>`;
+ <p class="note">Hulpmiddel, geen vervanging van het studieprotocol. Statussen en aantallen volgens DPCG.nl, gecontroleerd december 2026. Niets wordt opgeslagen of verzonden.</p>`;
  const chip=(x,cls)=>`<a class="qc ${cls}${x.v==='cond'?' qc-cond':''}" href="#${sid(x.s)}" data-open="${sid(x.s)}">${x.s.n}${x.s.d==='rct'?' <i>RCT</i>':''}${x.v==='cond'?' <em>voorbehoud</em>':''}</a>`;
  const nCond=ok.filter(x=>x.v==='cond').length;
  const awayFit=away.filter(x=>x.v!=='no');
@@ -315,7 +322,7 @@ form.addEventListener('input',e=>{if(e.target.type!=='number')return;P[e.target.
 const pre=document.getElementById('presets');
 pre.innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}" class="${i===0?'on':''}">${p[0]}</button>`).join('');
 pre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P={...EMPTY,...PRE[b.dataset.i][1]};pre.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));update(true);});
-function reset(){P={...EMPTY};pre.querySelectorAll('button').forEach(x=>x.classList.remove('on'));update(true);res.scrollTop=0;window.scrollTo({top:0});document.getElementById('f-dx')?.focus({preventScroll:true});}
+function reset(){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'nieuwe-patient',title:'Nieuwe patiënt',event:true});}catch(e){}P={...EMPTY};pre.querySelectorAll('button').forEach(x=>x.classList.remove('on'));update(true);res.scrollTop=0;window.scrollTo({top:0});document.getElementById('f-dx')?.focus({preventScroll:true});}
 const LBL={};G.forEach(g=>g.f.forEach(([k,l])=>LBL[k]=typeof l==='function'?'Stadium/resectabiliteit':l));
 const cen=document.getElementById('cen');
 cen.innerHTML=CEN.map(([v,x])=>`<option value="${v}"${v===CENTRE?' selected':''}>${x}</option>`).join('');
@@ -327,5 +334,7 @@ bar.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))reset();});
 update(true);
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+<script data-goatcounter="https://jkonigs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
