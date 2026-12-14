@@ -1,6 +1,6 @@
 // Offline-ondersteuning voor Trialscreening MDO Pancreas.
 // Verhoog VERSION bij elke release, zodat telefoons de nieuwe versie ophalen.
-const VERSION = 'pt-v0.9.1';
+const VERSION = 'pt-v0.9.2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
